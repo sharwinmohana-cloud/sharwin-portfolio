@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharwin R | Precision, Vision, Motion</title>
+<meta name="description" content="Sharwin R is an aspiring entrepreneur and engineer at Chennai Institute of Technology. Projects in embedded hardware, predictive systems and product design, a 17-day Japan global exposure program, and an INNOVEST 3.0 grant.">
+<meta name="theme-color" content="#0A0F1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sharwin R | Precision, Vision, Motion">
+<meta property="og:description" content="Engineer and aspiring entrepreneur. Projects, global exposure and recognition.">
+<meta property="og:image" content="https://sharwinmohana-cloud.github.io/sharwin-portfolio/images/profile.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sharwin R","url":"https://sharwinmohana-cloud.github.io/sharwin-portfolio/","sameAs":["https://www.linkedin.com/in/sharwin-r/"],"alumniOf":"Chennai Institute of Technology","jobTitle":"Engineering student and aspiring entrepreneur"}</script>
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --navy-deep:#0A0F1A;
+  --navy-panel:#121B2C;
+  --navy-panel-2:#0F1826;
+  --brass:#B8944F;
+  --brass-light:#D8BC7E;
+  --brass-dim:#A8895A;
+  --burgundy:#7A2331;
+  --burgundy-light:#D07282;
+  --ivory:#EDE7D9;
+  --ivory-dim:#C9C3B4;
+  --steel:#8A93A6;
+  --line:rgba(184,148,79,0.28);
+  --line-soft:rgba(184,148,79,0.14);
+  --max:1180px;
+  --gut:clamp(20px,4vw,32px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--navy-deep);color:var(--ivory);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brass-light);text-decoration:none;}
+a:hover{color:var(--brass);}
+button{font:inherit;color:inherit;}
+:focus-visible{outline:2px solid var(--brass-light);outline-offset:3px;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.01em;color:var(--ivory);margin:0;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+kbd{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--line);padding:1px 6px;color:var(--ivory-dim);background:rgba(255,255,255,.02);}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut);}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;color:var(--brass-light);}
+.skip{position:absolute;left:16px;top:-60px;z-index:300;background:var(--brass);color:var(--navy-deep);padding:10px 16px;}
+.skip:focus{top:12px;}
+section{padding:96px 0;border-top:1px solid var(--line);position:relative;}
+section[id]{scroll-margin-top:60px;}
+
+/* ---------- live dot ---------- */
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6FCF97;margin-right:8px;position:relative;flex:none;}
+.live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #6FCF97;opacity:0;animation:ping 2.4s ease-out infinite;}
+@keyframes ping{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.clock-time{font-variant-numeric:tabular-nums;}
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:60;background:rgba(10,15,26,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--gut);max-width:var(--max);margin:0 auto;}
+.mark{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ivory);letter-spacing:.04em;position:relative;}
+.mark em{font-style:italic;color:var(--brass-light);}
+.mark::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--brass-light);transition:width .3s ease;}
+.mark:hover::after{width:100%;}
+.mark:hover{color:var(--brass-light);}
+nav.links{display:flex;gap:26px;}
+nav.links a{font-size:13.5px;color:var(--ivory-dim);position:relative;padding:6px 0;transition:color .25s ease;}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brass-light);transition:width .28s ease;}
+nav.links a:hover,nav.links a.active{color:var(--brass-light);}
+nav.links a:hover::after,nav.links a.active::after{width:100%;}
+.nav-tools{display:flex;align-items:center;gap:12px;}
+.clock-chip{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ivory-dim);display:inline-flex;align-items:center;white-space:nowrap;}
+.palette-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);color:var(--ivory-dim);padding:7px 10px;cursor:pointer;font-size:13px;transition:border-color .25s,color .25s;}
+.palette-btn:hover{border-color:var(--brass);color:var(--brass-light);}
+.navtoggle{display:none;width:42px;height:42px;background:none;border:1px solid var(--line);cursor:pointer;position:relative;}
+.navtoggle span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ivory);transition:transform .3s ease,top .3s ease;}
+.navtoggle span:nth-child(1){top:16px;}
+.navtoggle span:nth-child(2){top:24px;}
+.navtoggle[aria-expanded="true"] span:nth-child(1){top:20px;transform:rotate(45deg);}
+.navtoggle[aria-expanded="true"] span:nth-child(2){top:20px;transform:rotate(-45deg);}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--brass),var(--brass-light));transform-origin:left;transform:scaleX(0);}
+@media (max-width:1080px){.clock-chip{display:none;}}
+@media (max-width:900px){
+  .palette-label,.palette-btn kbd{display:none;}
+  .palette-btn{width:42px;height:42px;justify-content:center;padding:0;}
+  .navtoggle{display:block;}
+  nav.links{display:none;}
+  nav.links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy-panel);padding:18px var(--gut) 24px;gap:6px;border-bottom:1px solid var(--line);}
+  nav.links.open a{font-size:17px;padding:12px 0;border-bottom:1px solid var(--line-soft);}
+}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-block;font-family:'Inter',sans-serif;font-size:14px;padding:14px 26px;border:1px solid var(--brass);color:var(--brass-light);background:transparent;cursor:pointer;letter-spacing:.01em;position:relative;overflow:hidden;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);will-change:transform;}
+.btn span{position:relative;z-index:1;display:inline-block;}
+.btn::before{content:"";position:absolute;inset:0;background:var(--brass);transform:translateY(101%);transition:transform .35s var(--ease);}
+.btn:hover::before{transform:translateY(0);}
+.btn:hover{color:var(--navy-deep);}
+.btn.ghost{border-color:var(--line);color:var(--ivory-dim);}
+.btn.ghost::before{background:rgba(184,148,79,.14);}
+.btn.ghost:hover{border-color:var(--brass);color:var(--brass-light);}
+.btn:active{transform:scale(.97);}
+.icon-btn{width:44px;height:44px;background:none;border:1px solid var(--line);color:var(--ivory);font-size:22px;cursor:pointer;line-height:1;transition:border-color .25s,color .25s;}
+.icon-btn:hover{border-color:var(--brass);color:var(--brass-light);}
+
+/* ---------- hero ---------- */
+.hero{padding:0;border-top:none;min-height:min(100svh - 60px,860px);display:flex;align-items:center;overflow:hidden;}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.hero-crosshair{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;}
+.hero-crosshair.on{opacity:1;}
+.hero-crosshair i{position:absolute;background:rgba(216,188,126,.16);}
+.hero-crosshair i:nth-child(1){left:0;right:0;height:1px;top:var(--cy,0);}
+.hero-crosshair i:nth-child(2){top:0;bottom:0;width:1px;left:var(--cx,0);}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:72px 96px;width:100%;}
+.hero-copy,.hero-visual{min-width:0;}
+.status-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+.chip{display:inline-flex;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ivory-dim);border:1px solid var(--line);padding:6px 12px;background:rgba(10,15,26,.55);}
+.chip-open{color:var(--brass-light);border-color:var(--brass-dim);}
+.hero-school{color:var(--brass-dim);font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.03em;margin-bottom:14px;}
+h1.name{font-size:clamp(54px,8vw,104px);line-height:.96;margin-bottom:18px;display:flex;flex-wrap:wrap;column-gap:.22em;}
+h1.name .first{display:inline-block;}
+h1.name .last{display:inline-block;font-style:italic;background:linear-gradient(100deg,var(--brass) 20%,#F1DDA6 45%,var(--brass-light) 55%,var(--brass) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s ease-in-out 2s infinite;}
+@keyframes sheen{0%,60%,100%{background-position:100% 0}80%{background-position:0 0}}
+.roles{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.2vw,34px);color:var(--ivory);margin-bottom:6px;min-height:1.3em;}
+.roles-word{color:var(--brass-light);font-style:italic;}
+.caret{display:inline-block;width:2px;height:.9em;background:var(--brass-light);margin-left:3px;vertical-align:-.1em;animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0}}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.2vw,23px);color:var(--ivory-dim);margin-bottom:22px;}
+.hero-sub{color:var(--steel);max-width:52ch;font-size:15.5px;margin-bottom:32px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px;}
+.now-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--ivory-dim);}
+.now-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--brass-dim);border-right:1px solid var(--line);padding-right:12px;}
+.now-item{transition:opacity .4s ease,transform .4s ease;display:inline-block;}
+.now-item.out{opacity:0;transform:translateY(6px);}
+.hud{position:absolute;left:var(--gut);bottom:22px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass-dim);letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+.scroll-cue{position:absolute;right:var(--gut);bottom:16px;width:28px;height:44px;border:1px solid var(--line);border-radius:14px;display:flex;justify-content:center;}
+.scroll-cue span{width:3px;height:8px;margin-top:9px;background:var(--brass-light);border-radius:2px;animation:cue 1.8s ease-in-out infinite;}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(16px);opacity:0}100%{opacity:0}}
+
+/* hero entrance */
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero-copy > *{opacity:0;animation:rise .8s var(--ease) forwards;}
+.hero-copy > *:nth-child(1){animation-delay:.05s}
+.hero-copy > *:nth-child(2){animation-delay:.14s}
+.hero-copy > *:nth-child(3){animation-delay:.24s}
+.hero-copy > *:nth-child(4){animation-delay:.36s}
+.hero-copy > *:nth-child(5){animation-delay:.46s}
+.hero-copy > *:nth-child(6){animation-delay:.56s}
+.hero-copy > *:nth-child(7){animation-delay:.66s}
+.hero-copy > *:nth-child(8){animation-delay:.76s}
+
+/* ---------- hero chart ---------- */
+.chart-wrap{position:relative;max-width:480px;margin-left:auto;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform;}
+.hero-diagram{width:100%;height:auto;display:block;overflow:visible;}
+@keyframes draw-line{to{stroke-dashoffset:0}}
+@keyframes pop-in{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes fade-in-soft{from{opacity:0}to{opacity:1}}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.hero-diagram .grid-lines{opacity:0;animation:fade-in-soft 1s ease .1s forwards;}
+.hero-diagram .frame-rect{opacity:0;animation:fade-in-soft .8s ease .5s forwards;}
+.hero-diagram .traj-path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw-line 1.6s cubic-bezier(.4,0,.2,1) .7s forwards;}
+.hero-diagram .traj-future{opacity:0;animation:fade-in-soft 1.1s ease 2.15s forwards;}
+.hero-diagram .compass-ring{transform-origin:330px 80px;animation:spin-slow 50s linear infinite;}
+@keyframes sweep-move{from{transform:translateX(0)}to{transform:translateX(430px)}}
+@keyframes sweep-fade{0%,65%{opacity:.9}100%{opacity:0}}
+.hero-diagram .scan-sweep{animation:sweep-move 2.1s cubic-bezier(.4,0,.2,1) 0s forwards,sweep-fade 2.1s ease 0s forwards;}
+@keyframes pulse-ring{0%{transform:scale(.6);opacity:0}15%{opacity:.85}100%{transform:scale(2.3);opacity:0}}
+.hero-diagram .pos-pulse{transform-origin:175px 240px;opacity:0;animation:pulse-ring 2.4s ease-out 2.1s infinite;}
+.hero-diagram .pos-lead,.hero-diagram .pos-label{opacity:0;animation:fade-in-soft .7s ease 2.4s forwards;}
+.wp-hit{cursor:pointer;outline:none;}
+.wp-hit .hit{fill:transparent;}
+.wp-hit .dot{fill:#B8944F;transform-box:fill-box;transform-origin:center;opacity:0;animation:pop-in .45s ease var(--d) forwards;transition:fill .2s,r .2s;}
+.wp-hit:hover .dot,.wp-hit:focus-visible .dot,.wp-hit.on .dot{fill:#F1DDA6;transform:scale(1.7);animation:none;opacity:1;transition:transform .25s var(--ease),fill .2s;}
+.wp-hit:focus-visible .hit{stroke:#D8BC7E;stroke-width:1;stroke-dasharray:3 3;}
+.wp-now .dot{fill:#D8BC7E;}
+.goal-ring{transition:stroke .25s;}
+.chart-wrap.goal-on .goal-ring{stroke:#D8BC7E;}
+.tip{position:absolute;z-index:5;width:max-content;max-width:min(260px,70vw);background:var(--navy-panel);border:1px solid var(--brass);padding:12px 14px;pointer-events:auto;transform:translate(-50%,-100%) translateY(-14px);box-shadow:0 14px 30px rgba(0,0,0,.45);}
+.tip[hidden]{display:none;}
+.tip h5{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;margin:0 0 4px;color:var(--ivory);}
+.tip p{font-size:13px;color:var(--ivory-dim);line-height:1.5;}
+.tip .tk{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--brass-dim);margin-bottom:6px;letter-spacing:.04em;}
+.tip a{display:inline-block;margin-top:8px;font-size:12.5px;}
+.chart-hint{text-align:center;color:var(--steel);font-size:12.5px;margin-top:6px;transition:opacity .4s;}
+.chart-hint.gone{opacity:0;}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy-panel-2);overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.marquee-track{display:flex;width:max-content;animation:marq 48s linear infinite;}
+.marquee:hover .marquee-track{animation-play-state:paused;}
+.marquee-list{display:flex;flex:none;}
+.marquee-list li{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ivory-dim);padding:0 30px;display:flex;align-items:center;white-space:nowrap;}
+.marquee-list li::after{content:"";width:6px;height:6px;border:1px solid var(--brass);transform:rotate(45deg);margin-left:60px;}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- section heads ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:12px;}
+.h2{font-size:clamp(32px,4.4vw,48px);line-height:1.1;}
+.hline{position:relative;padding-bottom:14px;}
+.hline::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:56px;background:var(--brass);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease) .25s;}
+.in-view .hline::after,.hline.in-view::after{transform:scaleX(1);}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--burgundy-light);letter-spacing:.03em;}
+.sec-kicker{color:var(--steel);max-width:62ch;font-size:15px;margin:-18px 0 32px;}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms);}
+.js .reveal.in-view{opacity:1;transform:none;}
+.js .reveal.rv-done{transition:transform .18s ease-out,border-color .3s,box-shadow .3s,background .3s;transition-delay:0s;}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;}
+.about-side{min-width:0;}
+.portrait{margin-top:28px;width:200px;height:200px;border:1px solid var(--brass);border-radius:50%;padding:7px;position:relative;}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:grayscale(15%) contrast(1.03);transition:filter .5s;}
+.portrait:hover img{filter:none;}
+.portrait::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed var(--line);animation:spin-slow 60s linear infinite;}
+.about-copy{min-width:0;}
+.about-copy > p{color:var(--ivory-dim);font-size:17px;margin-bottom:20px;max-width:62ch;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;}
+.stat{border:1px solid var(--line);padding:22px 22px 20px;background:linear-gradient(180deg,rgba(18,27,44,.7),rgba(15,24,38,.4));position:relative;}
+.stat .k{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.3vw,42px);color:var(--brass-light);line-height:1.1;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;}
+.stat .k small{font-size:20px;color:var(--steel);}
+.stat .v{font-size:13px;color:var(--steel);margin-top:6px;line-height:1.45;}
+
+/* spotlight on tilt cards */
+[data-tilt]{position:relative;}
+[data-tilt]::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(216,188,126,.11),transparent 62%);opacity:0;transition:opacity .35s;}
+[data-tilt]:hover::after{opacity:1;}
+
+/* ---------- projects ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:30px;}
+.fchip{display:inline-flex;align-items:center;background:transparent;border:1px solid var(--line);color:var(--ivory-dim);padding:9px 16px;font-size:13.5px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s;}
+.fchip:hover{border-color:var(--brass);color:var(--brass-light);}
+.fchip[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--navy-deep);}
+.fchip[aria-pressed="true"] .live-dot{background:var(--navy-deep);}
+.fchip[aria-pressed="true"] .live-dot::after{border-color:var(--navy-deep);}
+.fchip:active{transform:scale(.96);}
+.fcount{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel);}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:22px;}
+.proj{border:1px solid var(--line);background:linear-gradient(180deg,var(--navy-panel),var(--navy-panel-2));padding:26px 26px 22px;display:flex;flex-direction:column;min-width:0;transition:opacity .3s ease,transform .3s var(--ease),border-color .3s;}
+.proj::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:2px solid var(--brass);border-left:2px solid var(--brass);opacity:.0;transition:opacity .3s;}
+.proj:hover{border-color:var(--brass);}
+.proj:hover::before{opacity:1;}
+.proj.f-out{opacity:0 !important;transform:scale(.96) !important;pointer-events:none;}
+.proj[hidden]{display:none;}
+.proj-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;min-height:26px;}
+.pid{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--brass-dim);}
+.ptag{font-size:11.5px;letter-spacing:.02em;padding:3px 10px;border:1px solid var(--brass-dim);color:var(--brass-light);display:inline-flex;align-items:center;}
+.ptag-grant{background:var(--burgundy);border-color:var(--burgundy);color:var(--ivory);}
+.ptag-now{border-color:rgba(111,207,151,.5);color:#9BE3BB;}
+.ptitle{font-size:28px;line-height:1.15;margin-bottom:10px;}
+.proj-open{all:unset;cursor:pointer;color:var(--ivory);transition:color .25s;}
+.proj-open::after{content:"";position:absolute;inset:0;}
+.proj:hover .proj-open,.proj-open:focus-visible{color:var(--brass-light);}
+.proj-open:focus-visible{outline:2px solid var(--brass-light);outline-offset:6px;}
+.pdesc{color:var(--ivory-dim);font-size:15px;margin-bottom:16px;}
+.pstack{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel);margin-bottom:18px;}
+.pstack li::before{content:"\00b7  ";color:var(--brass-dim);}
+.pmore{margin-top:auto;font-size:13.5px;color:var(--brass-light);display:inline-flex;align-items:center;gap:8px;}
+.pmore::after{content:"\2192";transition:transform .3s var(--ease);}
+.proj:hover .pmore::after{transform:translateX(6px);}
+.proj-empty{color:var(--steel);text-align:center;padding:40px 0;}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(4,7,13,.72);z-index:120;opacity:0;transition:opacity .35s;}
+.overlay.on{opacity:1;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--navy-panel);border-left:1px solid var(--brass);z-index:130;padding:22px clamp(22px,4vw,36px) 28px;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;}
+.drawer.on{transform:none;}
+.drawer[hidden],.overlay[hidden]{display:none;}
+.dr-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
+.dr-head > div{display:flex;align-items:center;gap:12px;}
+.dr-title{font-size:clamp(32px,5vw,42px);line-height:1.1;margin-bottom:18px;}
+.dr-body .lead{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.4;color:var(--ivory);margin-bottom:22px;}
+.dr-body h4{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-dim);margin:24px 0 10px;}
+.dr-body ul{display:grid;gap:10px;}
+.dr-body li{color:var(--ivory-dim);font-size:15px;padding-left:20px;position:relative;}
+.dr-body li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border:1px solid var(--brass);transform:rotate(45deg);}
+.dr-body p{color:var(--ivory-dim);font-size:15px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chips span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px solid var(--line);color:var(--brass-light);padding:5px 10px;}
+.dr-nav{margin-top:auto;padding-top:30px;display:flex;justify-content:space-between;gap:12px;}
+.dr-nav .btn{padding:12px 18px;}
+
+/* ---------- journey ---------- */
+.timeline{position:relative;padding-left:40px;max-width:760px;}
+.tl-spine{position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line);}
+.tl-spine i{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--brass-light);transform-origin:top;transform:scaleY(var(--fill,0));box-shadow:0 0 8px rgba(216,188,126,.5);}
+.tl-item{position:relative;padding-bottom:42px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:"";position:absolute;left:-45px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--navy-deep);border:1px solid var(--brass-dim);transition:background .4s,transform .4s var(--ease),box-shadow .4s;}
+.tl-item.reached::before{background:var(--brass);border-color:var(--brass-light);box-shadow:0 0 0 6px rgba(184,148,79,.14);}
+.tl-item:hover::before{transform:scale(1.35);}
+.tl-date{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--brass-dim);margin-bottom:6px;}
+.tl-item h3{font-size:26px;margin-bottom:4px;}
+.tl-sub{color:var(--steel);font-size:15px;}
+
+/* ---------- exposure ---------- */
+.japan{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid var(--brass-dim);margin-bottom:36px;background:var(--navy-panel-2);}
+.japan-copy{padding:36px;min-width:0;}
+.tagrow{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.flagline{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-light);border:1px solid var(--brass-dim);padding:4px 10px;}
+.japan h3{font-size:clamp(25px,3vw,32px);line-height:1.2;margin-bottom:22px;}
+.jtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.jtabs button{background:transparent;border:1px solid var(--line);color:var(--ivory-dim);padding:9px 16px;font-size:13.5px;cursor:pointer;transition:background .25s,color .25s,border-color .25s;}
+.jtabs button:hover{border-color:var(--brass);color:var(--brass-light);}
+.jtabs button[aria-selected="true"]{background:var(--brass);border-color:var(--brass);color:var(--navy-deep);}
+.jpanels p{color:var(--ivory-dim);font-size:15.5px;max-width:56ch;animation:fade-in-soft .5s ease;}
+.japan-photo{position:relative;min-height:320px;overflow:hidden;border-left:1px solid var(--line);}
+.japan-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.03);transition:opacity .45s ease,transform 1.2s var(--ease);}
+.japan-photo img.swap{opacity:0;transform:scale(1.04);}
+.enlarge{position:absolute;right:14px;bottom:14px;background:rgba(10,15,26,.82);border:1px solid var(--brass);color:var(--brass-light);padding:8px 14px;font-size:13px;cursor:pointer;transition:background .25s,color .25s;}
+.enlarge:hover{background:var(--brass);color:var(--navy-deep);}
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;}
+.visit{border:1px solid var(--line);background:var(--navy-panel);display:flex;flex-direction:column;min-width:0;transition:border-color .3s,opacity .8s var(--ease),transform .8s var(--ease);}
+.visit:hover{border-color:var(--brass);}
+.visit-img{all:unset;display:block;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;position:relative;}
+.visit-img:focus-visible{outline:2px solid var(--brass-light);outline-offset:-4px;}
+.visit-img img{width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:grayscale(25%) sepia(10%);transition:transform .7s var(--ease),filter .5s;}
+.visit:hover .visit-img img{transform:scale(1.07);filter:none;}
+.visit-body{padding:20px 22px 24px;}
+.vd{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-dim);margin-bottom:8px;}
+.visit h4{font-size:22px;line-height:1.2;margin-bottom:8px;}
+.visit p{color:var(--steel);font-size:14px;}
+
+/* ---------- gallery ---------- */
+#gallery{overflow:hidden;}
+.rail{display:flex;gap:22px;overflow-x:auto;padding:6px max(var(--gut),calc((100vw - var(--max))/2 + var(--gut))) 18px;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;scroll-padding-inline:var(--gut);}
+.rail::-webkit-scrollbar{display:none;}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none;}
+.plate{flex:none;margin:0;scroll-snap-align:center;}
+.plate-btn{all:unset;display:block;cursor:zoom-in;border:1px solid var(--brass);padding:9px;height:clamp(250px,34vw,400px);background:var(--navy-panel-2);transition:border-color .3s,transform .4s var(--ease);}
+.plate-btn:focus-visible{outline:2px solid var(--brass-light);outline-offset:4px;}
+.plate-btn img{height:100%;width:auto;max-width:none;object-fit:cover;filter:grayscale(20%) sepia(12%) contrast(1.05);transition:filter .5s;-webkit-user-drag:none;user-select:none;}
+.plate:hover .plate-btn{border-color:var(--brass-light);transform:translateY(-4px);}
+.plate:hover img{filter:none;}
+.plate figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 4px 2px;max-width:100%;}
+.plate figcaption h4{font-size:19px;line-height:1.25;}
+.plate figcaption span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--brass-dim);white-space:nowrap;}
+.rail-ui{display:flex;align-items:center;gap:24px;margin-top:10px;}
+.rail-bar{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;}
+.rail-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--brass-light);transition:left .15s linear,width .15s linear;}
+.rail-btns{display:flex;gap:10px;}
+.rail-btns button{width:46px;height:46px;background:none;border:1px solid var(--line);color:var(--ivory);cursor:pointer;font-size:18px;transition:border-color .25s,color .25s,background .25s;}
+.rail-btns button:hover{border-color:var(--brass);color:var(--brass-light);}
+.rail-btns button:disabled{opacity:.35;cursor:default;}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(5,8,14,.96);overscroll-behavior:contain;animation:fade-in-soft .3s;}
+#lightbox[hidden]{display:none;}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:70px 76px 48px;max-width:100%;max-height:100%;}
+.lb-fig img{max-width:min(1100px,100%);max-height:calc(100svh - 190px);width:auto;height:auto;border:1px solid var(--brass);touch-action:pan-y;user-select:none;-webkit-user-drag:none;}
+.lb-fig figcaption{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--ivory-dim);text-align:center;}
+.lb-close{position:absolute;top:16px;right:16px;}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);}
+.lb-prev{left:16px;}
+.lb-next{right:16px;}
+.lb-count{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--steel);}
+@media (max-width:700px){.lb-fig{padding:64px 12px 64px;}.lb-nav{top:auto;bottom:10px;transform:none;}.lb-prev{left:16px;}.lb-next{right:16px;}}
+
+/* ---------- recognition ---------- */
+.plaque{border:1px solid var(--brass);padding:44px;position:relative;margin-bottom:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(18,27,44,.9),rgba(10,15,26,.6));}
+.plaque::before{content:"";position:absolute;inset:8px;border:1px solid var(--brass-dim);opacity:.6;pointer-events:none;}
+.plaque-copy{min-width:0;position:relative;z-index:1;}
+.pk{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-dim);margin-bottom:16px;}
+.plaque h3{font-size:clamp(28px,3.4vw,36px);line-height:1.15;margin-bottom:14px;max-width:22ch;}
+.plaque p{color:var(--ivory-dim);font-size:15.5px;max-width:60ch;margin-bottom:10px;}
+.plaque .cite{color:var(--steel);font-size:13.5px;margin-top:16px;}
+.plaque-photo{all:unset;display:block;cursor:zoom-in;overflow:hidden;border:1px solid var(--brass-dim);position:relative;z-index:1;}
+.plaque-photo:focus-visible{outline:2px solid var(--brass-light);outline-offset:4px;}
+.plaque-photo img{width:100%;height:auto;filter:grayscale(15%) sepia(8%);transition:transform .7s var(--ease),filter .5s;}
+.plaque-photo:hover img{transform:scale(1.05);filter:none;}
+.cert-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;}
+.cert{border:1px solid var(--line);padding:26px 24px;background:var(--navy-panel);transition:border-color .3s,opacity .8s var(--ease),transform .8s var(--ease);}
+.cert:hover{border-color:var(--brass);}
+.cd{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-dim);margin-bottom:10px;}
+.cert h4{font-size:23px;margin-bottom:8px;}
+.cert p{color:var(--steel);font-size:14.5px;}
+
+/* ---------- contact ---------- */
+.contact-block h2.big{font-size:clamp(38px,6vw,76px);line-height:1.05;max-width:20ch;margin-bottom:24px;}
+.contact-sub{color:var(--steel);max-width:54ch;font-size:16px;}
+.contact-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px;}
+.contact-time{margin-top:34px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ivory-dim);display:flex;align-items:center;}
+footer{border-top:1px solid var(--line);padding:30px 0;}
+.footrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footrow p{color:var(--steel);font-size:12.5px;font-family:'IBM Plex Mono',monospace;}
+.totop{background:none;border:none;color:var(--brass-light);cursor:pointer;font-size:13px;padding:8px 0;}
+.totop:hover{color:var(--brass);}
+
+/* ---------- palette ---------- */
+#palette{position:fixed;inset:0;z-index:220;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;background:rgba(4,7,13,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fade-in-soft .2s;}
+#palette[hidden]{display:none;}
+.pal-box{width:min(620px,100%);background:var(--navy-panel);border:1px solid var(--brass);box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:76svh;display:flex;flex-direction:column;animation:rise .3s var(--ease);}
+.pal-input{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--brass-light);}
+.pal-input input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--ivory);font:inherit;font-size:16px;}
+.pal-input input::placeholder{color:var(--steel);}
+#palList{overflow-y:auto;padding:8px;overscroll-behavior:contain;}
+#palList li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 12px;cursor:pointer;color:var(--ivory-dim);font-size:15px;border:1px solid transparent;}
+#palList li .grp{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass-dim);}
+#palList li[aria-selected="true"]{background:rgba(184,148,79,.14);border-color:var(--line);color:var(--ivory);}
+.pal-empty{padding:24px;color:var(--steel);text-align:center;font-size:14px;}
+.pal-foot{padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--steel);display:flex;gap:6px;align-items:center;}
+@media (max-width:700px){.pal-foot{display:none;}}
+
+/* ---------- toast, fab, cursor ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px);background:var(--navy-panel);border:1px solid var(--brass);color:var(--ivory);padding:12px 20px;font-size:14px;z-index:300;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease);}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+.fab{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border:1px solid var(--brass);background:rgba(18,27,44,.92);color:var(--brass-light);font-size:20px;cursor:pointer;z-index:50;transition:background .25s,color .25s,opacity .3s,transform .3s;}
+.fab:hover{background:var(--brass);color:var(--navy-deep);}
+.fab[hidden]{display:none;}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--brass-light);border-radius:50%;pointer-events:none;z-index:400;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s;mix-blend-mode:normal;}
+html.has-cursor .cursor{opacity:.75;}
+.cursor.hot{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(184,148,79,.12);border-color:var(--brass);}
+.cursor.down{width:22px;height:22px;margin:-11px 0 0 -11px;}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  section{padding:72px 0;}
+  .hero-grid{grid-template-columns:1fr;gap:36px;padding-block:48px 84px;}
+  .chart-wrap{margin:0 auto;max-width:420px;}
+  .about-grid{grid-template-columns:1fr;gap:36px;}
+  .japan{grid-template-columns:1fr;}
+  .japan-photo{min-height:260px;border-left:none;border-top:1px solid var(--line);order:-1;}
+  .japan-copy{padding:26px 22px;}
+  .plaque{grid-template-columns:1fr;padding:30px 24px;gap:26px;}
+  .fcount{margin-left:0;width:100%;}
+  .scroll-cue{display:none;}
+}
+@media (max-width:520px){
+  .hud{display:none;}
+  .contact-links .btn{width:100%;text-align:center;}
+  .drawer{border-left:none;}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  .js .reveal{opacity:1;transform:none;}
+  .marquee-track{animation:none;}
+  .marquee{overflow-x:auto;}
+  .caret{display:none;}
+  .hero-diagram .compass-ring,.portrait::before{animation:none !important;}
+  .hero-copy > *{opacity:1;}
+  .hero-diagram .scan-sweep{display:none;}
+}
+
+.stats .stat{min-width:0;}
+@media (max-width:1100px){.stats{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:360px){.stats{grid-template-columns:1fr;}}
+.h1 .k,.stat .k,.big-num{font-variant-numeric:lining-nums;}
+
+@media (pointer:coarse){#chartTip{pointer-events:none;}#chartTip a{pointer-events:auto;}}
+
+.clock-chip .clock-tz{margin-left:6px;}
+.chip .chip-t{white-space:nowrap;}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="site" id="top">
+  <div class="navrow">
+    <a class="mark" href="#top" aria-label="Sharwin R, back to top">Sharwin <em>R</em></a>
+    <nav class="links" id="navlinks" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
+      <a href="#exposure">Exposure</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <span class="clock-chip" id="navClock" aria-hidden="true"><span class="live-dot"></span><span class="clock-time">--:--</span> <span class="clock-tz">IST</span></span>
+      <button type="button" class="palette-btn" id="openPalette" aria-label="Open quick jump menu" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        <span class="palette-label">Jump to</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="navtoggle" id="navtoggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" aria-labelledby="heroName">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-crosshair" id="crosshair" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="status-row">
+          <span class="chip"><span class="live-dot"></span><span class="chip-t">Chennai <span id="heroClock" class="clock-time">--:--:--</span> IST</span></span>
+          <span class="chip chip-weather" id="weatherChip" hidden></span>
+          <span class="chip chip-open">Open to conversations</span>
+        </div>
+        <p class="hero-school">Chennai Institute of Technology, Class of 2029</p>
+        <h1 class="name" id="heroName"><span class="first" aria-label="Sharwin">Sharwin</span> <span class="last">R.</span></h1>
+        <p class="roles" aria-live="off"><span class="roles-static">I'm </span><span class="roles-word" id="rolesWord">an engineer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-tagline">Where precision meets ambition.</p>
+        <p class="hero-sub">I'm a builder and aspiring entrepreneur working across automotive systems, embedded hardware, and predictive design. I'm aiming for a career in Formula 1 and defence engineering, alongside ventures of my own, built on the belief that great engineering and great vision take the same kind of deliberate work.</p>
+        <div class="hero-cta">
+          <a class="btn magnetic" href="#work"><span>View the work</span></a>
+          <a class="btn ghost magnetic" href="#contact"><span>Get in touch</span></a>
+        </div>
+        <p class="now-line"><span class="now-label">Now building</span><span class="now-item" id="nowItem">Li-ion battery digital twin</span></p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="chart-wrap" id="chartWrap" data-tilt-soft>
+          <svg class="hero-diagram" id="heroChart" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive trajectory chart. Each marker on the line is a milestone you can focus or tap.">
+            <defs>
+              <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#B8944F" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#D8BC7E" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#B8944F" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="grid-lines" stroke="#22304A" stroke-width="0.6">
+              <line x1="40" y1="60" x2="40" y2="360"/><line x1="120" y1="60" x2="120" y2="360"/><line x1="200" y1="60" x2="200" y2="360"/><line x1="280" y1="60" x2="280" y2="360"/><line x1="360" y1="60" x2="360" y2="360"/>
+              <line x1="40" y1="60" x2="360" y2="60"/><line x1="40" y1="150" x2="360" y2="150"/><line x1="40" y1="240" x2="360" y2="240"/><line x1="40" y1="330" x2="360" y2="330"/>
+            </g>
+            <rect class="frame-rect" x="40" y="60" width="320" height="270" fill="none" stroke="#7C6538" stroke-width="1"/>
+            <rect class="scan-sweep" x="-30" y="58" width="26" height="304" fill="url(#scanGrad)"/>
+
+            <path class="traj-path" pathLength="1" d="M 40 320 L 82 309 L 122 291 L 150 268 L 175 240" fill="none" stroke="#D8BC7E" stroke-width="1.8"/>
+            <path class="traj-future" d="M 175 240 L 230 205 L 280 150 L 330 80" fill="none" stroke="#8A93A6" stroke-width="1.2" stroke-dasharray="5 6"/>
+
+            <circle class="pos-pulse" cx="175" cy="240" r="6" fill="none" stroke="#D8BC7E" stroke-width="1.3"/>
+            <line class="pos-lead" x1="175" y1="240" x2="175" y2="214" stroke="#8A93A6" stroke-width="0.6"/>
+            <text class="pos-label" x="171" y="204" text-anchor="end" fill="#8A93A6" font-family="IBM Plex Mono, monospace" font-size="8.5">2ND YEAR, BUILDING</text>
+
+            <g class="wps">
+              <g class="wp-hit" tabindex="0" role="button" data-wp="0" aria-label="Milestone: started at CIT" style="--d:.9s"><circle class="hit" cx="40" cy="320" r="15"/><circle class="dot" cx="40" cy="320" r="4"/></g>
+              <g class="wp-hit" tabindex="0" role="button" data-wp="1" aria-label="Milestone: hands-on builds" style="--d:1.1s"><circle class="hit" cx="82" cy="309" r="15"/><circle class="dot" cx="82" cy="309" r="4"/></g>
+              <g class="wp-hit" tabindex="0" role="button" data-wp="2" aria-label="Milestone: INNOVEST 3.0 grant" style="--d:1.3s"><circle class="hit" cx="122" cy="291" r="15"/><circle class="dot" cx="122" cy="291" r="4"/></g>
+              <g class="wp-hit" tabindex="0" role="button" data-wp="3" aria-label="Milestone: Japan program" style="--d:1.5s"><circle class="hit" cx="150" cy="268" r="15"/><circle class="dot" cx="150" cy="268" r="4"/></g>
+              <g class="wp-hit wp-now" tabindex="0" role="button" data-wp="4" aria-label="Where I am now" style="--d:2.1s"><circle class="hit" cx="175" cy="240" r="16"/><circle class="dot" cx="175" cy="240" r="5"/></g>
+              <g class="wp-hit wp-goal" tabindex="0" role="button" data-wp="5" aria-label="Where this is heading" style="--d:2.2s"><circle class="hit" cx="330" cy="80" r="30"/></g>
+            </g>
+
+            <circle class="grid-lines goal-ring" style="animation-delay:1.9s" cx="330" cy="80" r="14" fill="none" stroke="#7C6538" stroke-width="0.8"/>
+            <g class="grid-lines" stroke="#8A93A6" stroke-width="0.6" style="animation-delay:0.3s">
+              <line x1="40" y1="372" x2="360" y2="372"/><line x1="40" y1="368" x2="40" y2="376"/><line x1="360" y1="368" x2="360" y2="376"/>
+            </g>
+            <text class="grid-lines" style="animation-delay:0.3s" x="360" y="392" text-anchor="end" fill="#8A93A6" font-family="IBM Plex Mono, monospace" font-size="10">TRAJECTORY: VISION TO EXECUTION</text>
+            <g class="compass-ring" stroke="#7C6538" stroke-width="0.8" fill="none">
+              <circle cx="330" cy="80" r="26"/>
+              <line x1="330" y1="48" x2="330" y2="58"/><line x1="330" y1="102" x2="330" y2="112"/><line x1="298" y1="80" x2="308" y2="80"/><line x1="352" y1="80" x2="362" y2="80"/>
+            </g>
+          </svg>
+          <div class="tip" id="chartTip" role="status" hidden></div>
+          <p class="chart-hint" id="chartHint">Hover or tap the markers</p>
+        </div>
+      </div>
+    </div>
+    <div class="hud" aria-hidden="true"><span id="hudXY">X 0000 · Y 0000</span></div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+  </section>
+
+  <!-- ============ TOOLS MARQUEE ============ -->
+  <div class="marquee" aria-label="Tools and topics I work with">
+    <div class="marquee-track" id="marqueeTrack">
+      <ul class="marquee-list">
+        <li>ESP32</li><li>ESP32-C6</li><li>Python</li><li>PID control</li><li>Random Forest</li><li>Gradient Boosting</li><li>Doppler radar</li><li>Bluetooth LE</li><li>ESP-NOW mesh</li><li>Fusion 360</li><li>Digital twins</li><li>MPU6050</li><li>Arduino IDE</li><li>Local LLMs</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" aria-labelledby="aboutH">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-side reveal">
+          <h2 id="aboutH" class="h2 hline">About</h2>
+          <div class="portrait" data-tilt>
+            <img src="images/profile.jpg" width="270" height="270" alt="Portrait of Sharwin R">
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="reveal">I study engineering at Chennai Institute of Technology, building at the intersection of hardware, control systems, and applied machine learning. My projects range from a predictive failure system for hemodialysis water purification to a Doppler-radar dooring-detection retrofit for two-wheelers.</p>
+          <p class="reveal">My ambition sits at the intersection of performance and craft: engineering with the precision a race car demands, matched with the attention to detail of fine, deliberate design. I'm sharpening that through automotive engineering, Python, and data-driven design, and testing it across competitions, collaborations, and hands-on builds.</p>
+          <p class="reveal">Alongside coursework, I mentor junior students in Python and AI/ML, volunteer with Vision India Foundation, and explore early-stage ventures at the intersection of innovation, design, and business. Each one is a chance to learn by creating.</p>
+          <p class="reveal">I carry that same ambition into ventures of my own. I'm an engineer first, but one who thinks in terms of vision, ownership, and building things that outlast a single project.</p>
+          <div class="stats">
+            <div class="stat reveal" data-tilt><div class="k"><span class="count" data-target="8.5" data-decimals="1">8.5</span><small> / 10</small></div><div class="v">CGPA</div></div>
+            <div class="stat reveal" data-tilt><div class="k"><span class="count" data-target="13" data-decimals="0">13</span></div><div class="v">Projects and ventures in progress</div></div>
+            <div class="stat reveal" data-tilt><div class="k"><span class="count" data-target="17" data-decimals="0">17</span></div><div class="v">Days of global exposure in Japan</div></div>
+            <div class="stat reveal" data-tilt><div class="k">Top&nbsp;<span class="count" data-target="10" data-decimals="0">10</span></div><div class="v">Idea at INNOVEST 3.0, with a grant</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" aria-labelledby="workH">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="workH" class="h2 hline">Selected work</h2>
+        <span class="sec-num">Projects</span>
+      </div>
+      <p class="sec-kicker reveal">Hardware, embedded systems, and product builds, most of them running on a shared electronics kit that supports several concurrent projects. Open any card for the details.</p>
+
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button type="button" class="fchip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="fchip" data-filter="now" aria-pressed="false"><span class="live-dot"></span>Active now</button>
+        <button type="button" class="fchip" data-filter="hardware" aria-pressed="false">Hardware</button>
+        <button type="button" class="fchip" data-filter="ai" aria-pressed="false">AI and ML</button>
+        <button type="button" class="fchip" data-filter="twin" aria-pressed="false">Digital twin</button>
+        <button type="button" class="fchip" data-filter="mech" aria-pressed="false">CAD and mechanical</button>
+        <button type="button" class="fchip" data-filter="hackathon" aria-pressed="false">Hackathon</button>
+        <button type="button" class="fchip" data-filter="product" aria-pressed="false">Product</button>
+        <span class="fcount" id="fcount" aria-live="polite">Showing 13 of 13</span>
+      </div>
+
+      <div class="proj-grid" id="projGrid">
+
+        <article class="proj reveal" data-id="nephrosense" data-cat="hardware ai" data-num="P.01" data-tilt>
+          <div class="proj-top"><span class="pid">P.01</span><span class="ptag ptag-grant">Grant-funded</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">NephroSense</button></h3>
+          <p class="pdesc">A predictive failure system for RO water purification used in hemodialysis, built to flag failures before they happen using ESP32 sensor nodes feeding a Random Forest and Gradient Boosting model.</p>
+          <ul class="pstack"><li>ESP32</li><li>Random Forest</li><li>Gradient Boosting</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A predictive failure system for the RO water purification that hemodialysis depends on. The aim is to flag a failing unit before it fails.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>ESP32 sensor nodes collect readings from the purification system.</li>
+              <li>Random Forest and Gradient Boosting models learn to predict failure from those readings.</li>
+              <li>Dataset sourcing is the main open question I'm still working through.</li>
+            </ul>
+            <h4>Recognition</h4>
+            <ul><li>Top 10 idea at INNOVEST 3.0, CIT's innovation and entrepreneurship platform.</li><li>Awarded a grant to take it forward, presented by Thiru P. Mathan Raja, Hon'ble Minister for Micro, Small and Medium Enterprises, Government of Tamil Nadu.</li></ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>ESP32</span><span>Random Forest</span><span>Gradient Boosting</span><span>Predictive maintenance</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="safeswing" data-cat="hardware ai" data-num="P.02" data-tilt>
+          <div class="proj-top"><span class="pid">P.02</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">SafeSwing</button></h3>
+          <p class="pdesc">A retrofit dooring-detection system for two-wheelers, using 24GHz Doppler radar tuned for vulnerable road users, with on-device ML classification to tell real threats from noise.</p>
+          <ul class="pstack"><li>CDM324 radar</li><li>ESP32</li><li>On-device ML</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A retrofit that warns two-wheeler riders when a car door is about to open into their path.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>A 24GHz CDM324 Doppler radar watches for movement beside the vehicle.</li>
+              <li>Sensitivity is tuned for vulnerable road users, such as riders and cyclists.</li>
+              <li>An ESP32 runs an ML classifier on the device to separate real threats from noise.</li>
+              <li>I put together a full pitch deck for it.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>CDM324 24GHz radar</span><span>ESP32</span><span>On-device ML</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="kazan" data-cat="hardware hackathon" data-num="P.03" data-tilt>
+          <div class="proj-top"><span class="pid">P.03</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">KAZAN-Resilient</button></h3>
+          <p class="pdesc">A mesh-resilient, earthquake-aware smart home escape system built for a hackathon in a two-day window on a five-person team.</p>
+          <ul class="pstack"><li>ESP-NOW mesh</li><li>IoT</li><li>Evacuation routing</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A smart home escape system designed to keep working when a building is under stress.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>ESP-NOW mesh nodes keep talking to each other without depending on a router.</li>
+              <li>Evacuation routing is aware of structural stress, so the safest way out can change.</li>
+              <li>Built across IoT and computer science for a hackathon, with a two-day prototype deadline and a five-person team.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>ESP-NOW mesh</span><span>IoT</span><span>Evacuation routing</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="pitch" data-cat="hardware" data-num="P.04" data-tilt>
+          <div class="proj-top"><span class="pid">P.04</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Pitch Perfect</button></h3>
+          <p class="pdesc">A self-balancing beam driven by an ESP32-C6 and an MPU6050 IMU, with PID control tuned across an L298N motor driver.</p>
+          <ul class="pstack"><li>ESP32-C6</li><li>MPU6050</li><li>PID control</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A beam that holds itself level, and the control-systems practice that came with getting it there.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>An MPU6050 IMU measures the tilt.</li>
+              <li>An ESP32-C6 runs the PID loop.</li>
+              <li>An L298N driver turns the controller's output into motor movement.</li>
+              <li>Most of the learning came from debugging board detection and tuning the PID gains.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>ESP32-C6</span><span>MPU6050</span><span>PID control</span><span>L298N</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="display" data-cat="hardware" data-num="P.05" data-tilt>
+          <div class="proj-top"><span class="pid">P.05</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Speech-to-display</button></h3>
+          <p class="pdesc">A BLE-connected dot-matrix display, built from the toolchain up. An ESP32-C6 drives a MAX7219 matrix, rendering spoken text captured over Bluetooth in real time.</p>
+          <ul class="pstack"><li>ESP32-C6</li><li>MAX7219</li><li>BLE</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">Speak, and the words scroll across a dot-matrix display a moment later.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>I set up the full toolchain from scratch in the Arduino IDE, with the MD_Parola and MD_MAX72XX libraries.</li>
+              <li>The ESP32-C6 drives a MAX7219 dot-matrix display.</li>
+              <li>Text arrives over Bluetooth LE using the Nordic UART Service, and I tested it from an Android serial terminal app.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>ESP32-C6</span><span>MAX7219</span><span>BLE / Nordic UART</span><span>Arduino IDE</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="urbanx" data-cat="mech" data-num="P.06" data-tilt>
+          <div class="proj-top"><span class="pid">P.06</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">URBAN-X</button></h3>
+          <p class="pdesc">A robot chassis modeled from scratch in Fusion 360 across a structured multi-session build, used as the vehicle for learning CAD from first principles.</p>
+          <ul class="pstack"><li>Fusion 360</li><li>CAD modeling</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A robot, used as an excuse to learn CAD properly.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>I started Fusion 360 from zero and modeled the chassis over a structured, multi-session build.</li>
+              <li>The robot was the vehicle: each session added a new modeling skill from first principles.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>Fusion 360</span><span>CAD modeling</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="wallgen" data-cat="ai product" data-num="P.07" data-tilt>
+          <div class="proj-top"><span class="pid">P.07</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">WallGen</button></h3>
+          <p class="pdesc">An AI-powered wallpaper generator app, software-only, growing its early audience through organic Instagram marketing.</p>
+          <ul class="pstack"><li>Product design</li><li>AI generation</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A wallpaper generator that makes a new background on request.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>Software only, with no hardware involved.</li>
+              <li>AI image generation does the creative work.</li>
+              <li>I'm testing organic Instagram posting to find the first audience.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>Product design</span><span>AI generation</span><span>Organic marketing</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="finlay" data-cat="ai product hackathon" data-num="P.08" data-tilt>
+          <div class="proj-top"><span class="pid">P.08</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Finlay</button></h3>
+          <p class="pdesc">A fintech concept built over a hackathon with a four-person team, combining a financial-twin decision simulator, a peer-pooled emergency fund, and an AI-driven bill negotiation tool.</p>
+          <ul class="pstack"><li>Fintech</li><li>Product strategy</li><li>Hackathon</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A fintech concept that puts three tools behind one idea: helping people make better money decisions.</p>
+            <h4>What it combines</h4>
+            <ul>
+              <li>A financial-twin simulator, to test a decision before making it.</li>
+              <li>A peer-pooled emergency fund.</li>
+              <li>An AI tool that negotiates bills.</li>
+            </ul>
+            <p>Built with a four-person team over a hackathon.</p>
+            <h4>Built with</h4>
+            <p class="chips"><span>Fintech</span><span>Product strategy</span><span>Hackathon</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="sih" data-cat="twin hackathon" data-num="P.09" data-tilt>
+          <div class="proj-top"><span class="pid">P.09</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Smart India Hackathon 2026</button></h3>
+          <p class="pdesc">Application to SIH 2026 with a six-person, three-discipline team, centered on a DRDO aero piston engine digital twin problem statement for MALE UAVs.</p>
+          <ul class="pstack"><li>Digital twin</li><li>DRDO / UAV</li><li>Cross-discipline team</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">My application to the Smart India Hackathon 2026, built around a defence problem statement.</p>
+            <h4>The problem</h4>
+            <ul>
+              <li>A DRDO problem statement on a digital twin of an aero piston engine for MALE UAVs.</li>
+              <li>A six-person team spanning three disciplines.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>Digital twin</span><span>DRDO / UAV</span><span>Cross-discipline team</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="battery" data-cat="twin ai now" data-num="P.10" data-tilt>
+          <div class="proj-top"><span class="pid">P.10</span><span class="ptag ptag-now"><span class="live-dot"></span>Active now</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Li-ion battery digital twin</button></h3>
+          <p class="pdesc">A digital twin of a lithium-ion battery cell, built on open data, with a holographic, JARVIS-style front end that shows every detail at a glance.</p>
+          <ul class="pstack"><li>Digital twin</li><li>Open data</li><li>Interactive UI</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A living model of a lithium-ion cell, built end to end on open data.</p>
+            <h4>The plan</h4>
+            <ul>
+              <li>Use open battery data to build a twin that mirrors how a real cell behaves.</li>
+              <li>Wrap it in a holographic, JARVIS-style interface that is intuitive and shows all the detail.</li>
+              <li>It grew out of my interest in digital twins, which started with an engine twin for the SIH problem statement.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>Digital twin</span><span>Open data</span><span>Interactive front end</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="elder" data-cat="hardware ai now" data-num="P.11" data-tilt>
+          <div class="proj-top"><span class="pid">P.11</span><span class="ptag ptag-now"><span class="live-dot"></span>Active now</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Elder Companion</button></h3>
+          <p class="pdesc">An EPICS in IEEE project that merges a pill dispenser with fall and emergency detection and prescription scanning, for elderly people living independently.</p>
+          <ul class="pstack"><li>ESP32</li><li>Fall detection</li><li>Prescription OCR</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">One home unit that helps an older person take the right medicine on time, and tells a caregiver when something is wrong.</p>
+            <h4>What it does</h4>
+            <ul>
+              <li>An automatic pill dispenser that logs doses and alerts on missed ones.</li>
+              <li>An SOS button, plus a wearable that detects falls and talks to the home unit.</li>
+              <li>Prescription scanning: printed prescriptions are read with OCR, and a caregiver confirms the schedule before it is written to the device.</li>
+              <li>Caregivers are alerted over WhatsApp.</li>
+            </ul>
+            <h4>Still ahead</h4>
+            <ul><li>Inactivity detection, voice reminders, water reminders, and handwritten prescriptions.</li></ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>ESP32</span><span>Fall detection</span><span>OCR</span><span>EPICS in IEEE</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="gokart" data-cat="hardware mech now" data-num="P.12" data-tilt>
+          <div class="proj-top"><span class="pid">P.12</span><span class="ptag ptag-now"><span class="live-dot"></span>Active now</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Electric go-kart</button></h3>
+          <p class="pdesc">A competition-ready electric go-kart with four independent wheel motors, switchable 4WD and RWD, and adaptive power steering, built with a two-person team.</p>
+          <ul class="pstack"><li>4 wheel motors</li><li>4WD / RWD</li><li>Power steering</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">A kart where every wheel has its own motor, designed to compete.</p>
+            <h4>The spec</h4>
+            <ul>
+              <li>Four independent electric motors, one at each wheel.</li>
+              <li>Switchable drive: 4WD or RWD.</li>
+              <li>Adaptive power steering.</li>
+              <li>Proper braking, and high range.</li>
+              <li>A two-person build team.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>Electric drivetrain</span><span>Vehicle dynamics</span><span>Power steering</span></p>
+          </template>
+        </article>
+
+        <article class="proj reveal" data-id="nila" data-cat="ai now" data-num="P.13" data-tilt>
+          <div class="proj-top"><span class="pid">P.13</span><span class="ptag ptag-now"><span class="live-dot"></span>Active now</span></div>
+          <h3 class="ptitle"><button type="button" class="proj-open" aria-haspopup="dialog">Nila, a local voice assistant</button></h3>
+          <p class="pdesc">A JARVIS-style voice assistant that runs fully on my own laptop: wake word, speech recognition, a local language model, tools, and a spoken reply.</p>
+          <ul class="pstack"><li>Python</li><li>Ollama</li><li>Speech</li></ul>
+          <span class="pmore" aria-hidden="true">View details</span>
+          <template class="pdetail">
+            <p class="lead">An assistant that listens, thinks, acts and answers out loud, with nothing sent to the cloud.</p>
+            <h4>The pipeline</h4>
+            <ul>
+              <li>Microphone, then speech-to-text, then a wake word.</li>
+              <li>A language model running locally through Ollama decides what to do.</li>
+              <li>Tools carry out the action, and text-to-speech replies.</li>
+              <li>The goal is an agentic assistant that works across my devices, including my phone.</li>
+            </ul>
+            <h4>Built with</h4>
+            <p class="chips"><span>Python</span><span>Ollama</span><span>Speech-to-text</span><span>Text-to-speech</span></p>
+          </template>
+        </article>
+
+      </div>
+      <p class="proj-empty" id="projEmpty" hidden>Nothing matches that filter yet.</p>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section id="journey" aria-labelledby="journeyH">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="journeyH" class="h2 hline">Journey</h2>
+        <span class="sec-num">Education</span>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-spine" aria-hidden="true"><i id="tlFill"></i></div>
+        <div class="tl-item reveal">
+          <div class="tl-date">2025 to now</div>
+          <h3>Chennai Institute of Technology</h3>
+          <div class="tl-sub">Bachelor of Engineering, Mechanical Engineering. Second year, with a CGPA of 8.5.</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">2023 to 2025</div>
+          <h3>Vels Vidhyashram, Thalambur</h3>
+          <div class="tl-sub">Higher secondary, Science and Mathematics</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">2022 to 2025</div>
+          <h3>ALLEN Career Institute</h3>
+          <div class="tl-sub">Entrance and foundation coaching</div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">2011 to 2023</div>
+          <h3>St. Michael's Academy</h3>
+          <div class="tl-sub">High school, Mathematics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPOSURE ============ -->
+  <section id="exposure" aria-labelledby="exposureH">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="exposureH" class="h2 hline">Global exposure</h2>
+        <span class="sec-num">Field visits</span>
+      </div>
+
+      <div class="japan reveal">
+        <div class="japan-copy">
+          <div class="tagrow"><span class="flagline">17 days in Japan</span><span class="mono">Global Exposure Program, CIT</span></div>
+          <h3>Universities, startup incubators, and industry across Japan</h3>
+          <div class="jtabs" role="tablist" aria-label="Parts of the Japan program">
+            <button type="button" role="tab" id="jt-uni" aria-controls="jp-uni" aria-selected="true">Universities</button>
+            <button type="button" role="tab" id="jt-start" aria-controls="jp-start" aria-selected="false" tabindex="-1">STATION Ai</button>
+            <button type="button" role="tab" id="jt-stage" aria-controls="jp-stage" aria-selected="false" tabindex="-1">On stage</button>
+            <button type="button" role="tab" id="jt-cult" aria-controls="jp-cult" aria-selected="false" tabindex="-1">Culture</button>
+          </div>
+          <div class="jpanels">
+            <div role="tabpanel" id="jp-uni" aria-labelledby="jt-uni" tabindex="0"><p>A 17-day program visiting several universities, including Hiroshima University, and manufacturing companies across Japan, with firsthand exposure to advanced manufacturing, automation, and quality standards.</p></div>
+            <div role="tabpanel" id="jp-start" aria-labelledby="jt-start" tabindex="0" hidden><p>A visit to STATION Ai, a startup incubation center, to see how a startup ecosystem is built and supported.</p></div>
+            <div role="tabpanel" id="jp-stage" aria-labelledby="jt-stage" tabindex="0" hidden><p>I also represented Chennai Institute of Technology on stage, delivering presentations to students and faculty at partner universities.</p></div>
+            <div role="tabpanel" id="jp-cult" aria-labelledby="jt-cult" tabindex="0" hidden><p>Alongside the technical visits, Japan's culture of discipline and continuous improvement, and a chance to share a meal with Japanese students.</p></div>
+          </div>
+        </div>
+        <div class="japan-photo" id="japanPhoto">
+          <img id="japanImg" src="images/gallery-hiroshima.jpg" width="820" height="461" alt="Group photo of the CIT delegation outside Hiroshima University during the Japan Global Exposure Program">
+          <button type="button" class="enlarge" id="japanEnlarge" aria-label="Enlarge this photo">Enlarge</button>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <article class="visit reveal" data-tilt>
+          <button type="button" class="visit-img" data-open-src="images/gallery-imtex.jpg" aria-label="Enlarge photo: IMTEX Forming 2026"><img loading="lazy" src="images/gallery-imtex.jpg" width="820" height="615" alt=""></button>
+          <div class="visit-body"><div class="vd">Jan 2026, Bangalore</div><h4>IMTEX 2026</h4><p>Industrial visit to the International Forming Technology Exhibition, organized by CIT.</p></div>
+        </article>
+        <article class="visit reveal" data-tilt>
+          <button type="button" class="visit-img" data-open-src="images/gallery-schwing.jpg" aria-label="Enlarge photo: Schwing Stetter India"><img loading="lazy" src="images/gallery-schwing.jpg" width="820" height="1093" alt=""></button>
+          <div class="visit-body"><div class="vd">Mar 2026</div><h4>Schwing Stetter India</h4><p>Industrial visit under the Indian Institute of Welding's Women in Welding initiative, for International Women's Day.</p></div>
+        </article>
+        <article class="visit reveal" data-tilt>
+          <button type="button" class="visit-img" data-open-src="images/gallery-technocon.jpg" aria-label="Enlarge photo: World Technocon"><img loading="lazy" src="images/gallery-technocon.jpg" width="820" height="1093" alt=""></button>
+          <div class="visit-body"><div class="vd">Aug 2026, NIT Trichy</div><h4>World Technocon, Festember'26</h4><p>Two days on UX design with AI and digital marketing, covering design thinking and the Instagram, Meta, and Google ad platforms.</p></div>
+        </article>
+        <article class="visit reveal" data-tilt>
+          <button type="button" class="visit-img" data-open-src="images/gallery-icende.jpg" aria-label="Enlarge photo: ICENDE 2026"><img loading="lazy" src="images/gallery-icende.jpg" width="820" height="615" alt=""></button>
+          <div class="visit-body"><div class="vd">2026, Chennai</div><h4>ICENDE, Global Conference &amp; Expo on NDE</h4><p>Non-destructive evaluation conference with the Director of IGCAR as chief guest, and an exhibition floor spanning inspection and metrology technology.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" aria-labelledby="galleryH">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="galleryH" class="h2 hline">Gallery</h2>
+        <span class="sec-num">Field notes</span>
+      </div>
+    </div>
+    <div class="rail-wrap reveal">
+      <div class="rail" id="rail" tabindex="0" role="region" aria-label="Photo gallery, scroll sideways">
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="0" aria-label="Enlarge photo: ICENDE 2026"><img loading="lazy" src="images/gallery-icende.jpg" width="820" height="615" alt="Me and my classmates at the ICENDE 2026 Global Conference and Expo on Non-Destructive Evaluation"></button><figcaption><h4>ICENDE 2026</h4><span>Chennai</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="1" aria-label="Enlarge photo: INNOVEST 3.0 grant handover"><img loading="lazy" src="images/gallery-innovest.jpg" width="820" height="615" alt="Me receiving the INNOVEST 3.0 grant from the Tamil Nadu Minister for MSME"></button><figcaption><h4>INNOVEST 3.0 grant handover</h4><span>Chennai</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="2" aria-label="Enlarge photo: World Technocon"><img loading="lazy" src="images/gallery-technocon.jpg" width="820" height="1093" alt="Me receiving a certificate at World Technocon, Festember'26, NIT Trichy"></button><figcaption><h4>World Technocon, Festember'26</h4><span>NIT Trichy</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="3" aria-label="Enlarge photo: Hiroshima University"><img loading="lazy" src="images/gallery-hiroshima.jpg" width="820" height="461" alt="Group photo of the CIT delegation outside Hiroshima University during the Japan Global Exposure Program"></button><figcaption><h4>Japan Global Exposure Program</h4><span>Hiroshima University</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="4" aria-label="Enlarge photo: Cultural exchange in Japan"><img loading="lazy" src="images/gallery-bento.jpg" width="820" height="615" alt="Me sharing a meal with Japanese students during a cultural exchange"></button><figcaption><h4>Cultural exchange</h4><span>Japan</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="5" aria-label="Enlarge photo: STATION Ai"><img loading="lazy" src="images/gallery-stationai.jpg" width="820" height="615" alt="Group photo at STATION Ai, a startup incubation center in Japan"></button><figcaption><h4>STATION Ai startup incubator</h4><span>Japan</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="6" aria-label="Enlarge photo: Presenting CIT in Japan"><img loading="lazy" src="images/gallery-presenting.jpg" width="820" height="461" alt="Me presenting Chennai Institute of Technology to an audience in Japan"></button><figcaption><h4>Representing CIT on an international stage</h4><span>Japan</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="7" aria-label="Enlarge photo: Schwing Stetter India"><img loading="lazy" src="images/gallery-schwing.jpg" width="820" height="1093" alt="Me outside the Schwing Stetter India manufacturing facility"></button><figcaption><h4>Schwing Stetter India</h4><span>Industrial visit</span></figcaption></figure>
+        <figure class="plate"><button type="button" class="plate-btn" data-lb="8" aria-label="Enlarge photo: IMTEX Forming 2026"><img loading="lazy" src="images/gallery-imtex.jpg" width="820" height="615" alt="Me and my college classmates at the IMTEX Forming 2026 international exhibition in Bangalore"></button><figcaption><h4>IMTEX Forming 2026</h4><span>Bangalore</span></figcaption></figure>
+      </div>
+      <div class="rail-ui wrap">
+        <div class="rail-bar" aria-hidden="true"><i id="railFill"></i></div>
+        <div class="rail-btns">
+          <button type="button" id="railPrev" aria-label="Scroll gallery back">&larr;</button>
+          <button type="button" id="railNext" aria-label="Scroll gallery forward">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECOGNITION ============ -->
+  <section id="recognition" aria-labelledby="recH">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 id="recH" class="h2 hline">Recognition</h2>
+        <span class="sec-num">Awards, training and service</span>
+      </div>
+      <div class="plaque reveal" data-tilt>
+        <div class="plaque-copy">
+          <div class="pk">INNOVEST 3.0, Chennai Institute of Technology</div>
+          <h3>From an idea to a grant-backed opportunity</h3>
+          <p>NephroSense was selected among the Top 10 ideas at INNOVEST 3.0, CIT's innovation and entrepreneurship platform bringing together innovators, entrepreneurs, and startups across institutions, and received a grant to take the idea forward.</p>
+          <p class="cite">Grant presented by Thiru P. Mathan Raja, Hon'ble Minister for Micro, Small and Medium Enterprises, Government of Tamil Nadu.</p>
+        </div>
+        <button type="button" class="plaque-photo" data-open-src="images/gallery-innovest.jpg" aria-label="Enlarge photo: INNOVEST 3.0 grant handover"><img loading="lazy" src="images/gallery-innovest.jpg" width="820" height="615" alt="Me receiving the INNOVEST 3.0 grant from the Tamil Nadu Minister for MSME"></button>
+      </div>
+      <div class="cert-row">
+        <div class="cert reveal" data-tilt>
+          <div class="cd">Fronius India</div>
+          <h4>Basic Welding Technologies</h4>
+          <p>3-day Student Training Program covering SMAW, GMAW, and GTAW welding, and smart manufacturing systems.</p>
+        </div>
+        <div class="cert reveal" data-tilt>
+          <div class="cd">Vision India Foundation</div>
+          <h4>Volunteer</h4>
+          <p>I volunteer with Vision India Foundation, an NGO, alongside my studies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" aria-labelledby="contactH">
+    <div class="wrap contact-block">
+      <h2 id="contactH" class="h2 big reveal">Building something worth building. Let's talk.</h2>
+      <p class="contact-sub reveal">Open to conversations on product design engineering, automotive R&amp;D, manufacturing, and applied ML.</p>
+      <div class="contact-links reveal">
+        <a class="btn magnetic" href="mailto:sharwinmohana@gmail.com" id="emailBtn"><span>sharwinmohana@gmail.com</span></a>
+        <button type="button" class="btn ghost magnetic" id="copyEmail"><span>Copy email</span></button>
+        <a class="btn ghost magnetic" href="https://www.linkedin.com/in/sharwin-r/" target="_blank" rel="noopener"><span>LinkedIn &#8599;</span></a>
+      </div>
+      <p class="contact-time reveal"><span class="live-dot"></span><span>It's <span class="clock-time" id="contactClock">--:--</span> in Chennai right now.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footrow">
+    <p>SHARWIN R, PRECISION &amp; VISION</p>
+    <p>CHENNAI, INDIA</p>
+    <button type="button" class="totop" id="toTop">Back to top &uarr;</button>
+  </div>
+</footer>
+
+<!-- ============ Project drawer ============ -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" hidden>
+  <div class="dr-head">
+    <div><span class="pid" id="drId"></span><span id="drTag"></span></div>
+    <button type="button" class="icon-btn" id="drClose" aria-label="Close project details">&times;</button>
+  </div>
+  <h3 id="drTitle" class="dr-title"></h3>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-nav">
+    <button type="button" id="drPrev" class="btn ghost"><span>&larr; Previous</span></button>
+    <button type="button" id="drNext" class="btn ghost"><span>Next &rarr;</span></button>
+  </div>
+</aside>
+
+<!-- ============ Lightbox ============ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="lb-close icon-btn" aria-label="Close photo">&times;</button>
+  <button type="button" class="lb-nav lb-prev icon-btn" aria-label="Previous photo">&larr;</button>
+  <button type="button" class="lb-nav lb-next icon-btn" aria-label="Next photo">&rarr;</button>
+  <figure class="lb-fig"><img src="" alt=""><figcaption></figcaption></figure>
+  <span class="lb-count" aria-live="polite"></span>
+</div>
+
+<!-- ============ Command palette ============ -->
+<div id="palette" role="dialog" aria-modal="true" aria-label="Quick jump" hidden>
+  <div class="pal-box">
+    <div class="pal-input">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <input id="palInput" type="text" placeholder="Jump to a section, open a project, copy my email…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" aria-label="Search sections, projects and actions">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="palList" role="listbox" aria-label="Results"></ul>
+    <p class="pal-empty" id="palEmpty" hidden>Nothing found. Try "work", "japan" or "email".</p>
+    <p class="pal-foot"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to go</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="fab" id="fab" aria-label="Back to top" hidden>&uarr;</button>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v));};
+
+/* ---------------------------------------------------------------
+   Modal manager: one modal at a time, focus trap, inert background
+---------------------------------------------------------------- */
+var Modal={cur:null,last:null,
+  lock:function(on){
+    ['header.site','main','footer','.fab'].forEach(function(sel){
+      var el=$(sel); if(!el) return;
+      if(on) el.setAttribute('inert',''); else el.removeAttribute('inert');
+    });
+    document.body.style.overflow=on?'hidden':'';
+  },
+  open:function(el,opt){
+    opt=opt||{};
+    if(this.cur) this.close(true);
+    this.last=document.activeElement;
+    this.cur={el:el,opt:opt};
+    if(opt.overlay){ opt.overlay.hidden=false; requestAnimationFrame(function(){opt.overlay.classList.add('on');}); }
+    el.hidden=false;
+    this.lock(true);
+    requestAnimationFrame(function(){
+      el.classList.add('on');
+      (opt.focus||el).focus({preventScroll:true});
+    });
+  },
+  close:function(silent){
+    if(!this.cur) return;
+    var c=this.cur, el=c.el, opt=c.opt, last=this.last;
+    this.cur=null;
+    el.classList.remove('on');
+    if(opt.overlay) opt.overlay.classList.remove('on');
+    var done=function(){ el.hidden=true; if(opt.overlay) opt.overlay.hidden=true; };
+    if(opt.delay && !reduce) setTimeout(done,opt.delay); else done();
+    this.lock(false);
+    if(opt.onClose) opt.onClose();
+    if(!silent && last && last.focus) last.focus({preventScroll:true});
+  }
+};
+document.addEventListener('keydown',function(e){
+  if(!Modal.cur) return;
+  if(e.key==='Escape'){ e.preventDefault(); Modal.close(); return; }
+  if(e.key==='Tab'){
+    var f=$$('button:not([disabled]),a[href],input,[tabindex]:not([tabindex="-1"])',Modal.cur.el).filter(function(n){return n.offsetParent!==null;});
+    if(!f.length) return;
+    var first=f[0], lastEl=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); lastEl.focus(); }
+    else if(!e.shiftKey && document.activeElement===lastEl){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ---------------------------------------------------------------
+   Toast
+---------------------------------------------------------------- */
+var toastEl=$('#toast'), toastT;
+function toast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(function(){toastEl.classList.remove('on');},2400);
+}
+
+/* ---------------------------------------------------------------
+   Clock (Chennai) and weather
+---------------------------------------------------------------- */
+var fmt;
+try{ fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}); }catch(e){ fmt=null; }
+var heroClock=$('#heroClock'), contactClock=$('#contactClock'), navClock=$('#navClock .clock-time');
+function tick(){
+  if(!fmt) return;
+  var t=fmt.format(new Date());
+  if(heroClock) heroClock.textContent=t;
+  if(navClock) navClock.textContent=t.slice(0,5);
+  if(contactClock) contactClock.textContent=t.slice(0,5);
+}
+tick(); setInterval(function(){ if(!document.hidden) tick(); },1000);
+
+(function weather(){
+  var chip=$('#weatherChip'); if(!chip || !window.fetch) return;
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var to=setTimeout(function(){ if(ctl) ctl.abort(); },6000);
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=13.0827&longitude=80.2707&current=temperature_2m,weather_code&timezone=Asia%2FKolkata',ctl?{signal:ctl.signal}:{})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      clearTimeout(to);
+      var c=d.current, code=c.weather_code, w='Clear';
+      if(code===1||code===2) w='Partly cloudy'; else if(code===3) w='Overcast';
+      else if(code===45||code===48) w='Fog'; else if(code>=51&&code<=57) w='Drizzle';
+      else if(code>=61&&code<=67) w='Rain'; else if(code>=71&&code<=77) w='Snow';
+      else if(code>=80&&code<=82) w='Showers'; else if(code>=95) w='Thunderstorm';
+      chip.textContent=Math.round(c.temperature_2m)+'\u00b0C, '+w; chip.hidden=false;
+    }).catch(function(){ clearTimeout(to); });
+})();
+
+/* ---------------------------------------------------------------
+   Header: menu, progress, active link, back to top
+---------------------------------------------------------------- */
+var nav=$('#navlinks'), navBtn=$('#navtoggle');
+navBtn.addEventListener('click',function(){
+  var open=nav.classList.toggle('open');
+  navBtn.setAttribute('aria-expanded',open?'true':'false');
+  navBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+});
+$$('#navlinks a').forEach(function(a){ a.addEventListener('click',function(){
+  nav.classList.remove('open'); navBtn.setAttribute('aria-expanded','false'); navBtn.setAttribute('aria-label','Open menu');
+});});
+var progress=$('#progress'), fab=$('#fab'), tlFill=$('#tlFill'), tl=$('#timeline'), tlItems=$$('.tl-item');
+var ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var doc=document.documentElement, max=doc.scrollHeight-doc.clientHeight;
+    progress.style.transform='scaleX('+(max>0?clamp(window.scrollY/max,0,1):0)+')';
+    var heroH=$('#hero').offsetHeight;
+    fab.hidden=window.scrollY<heroH*0.8;
+    if(tl){
+      var r=tl.getBoundingClientRect(), vh=window.innerHeight, line=vh*0.62;
+      var p=clamp((line-r.top)/r.height,0,1);
+      tl.style.setProperty('--fill',reduce?1:p);
+      tlItems.forEach(function(it){ it.classList.toggle('reached',reduce||it.getBoundingClientRect().top<line); });
+    }
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
+function toTop(){ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }
+fab.addEventListener('click',toTop); $('#toTop').addEventListener('click',toTop);
+
+var navAnchors=$$('#navlinks a');
+if('IntersectionObserver' in window){
+  var navIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting) return;
+      navAnchors.forEach(function(a){ a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id); });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  navAnchors.forEach(function(a){ var s=document.getElementById(a.getAttribute('href').slice(1)); if(s) navIO.observe(s); });
+}
+
+/* ---------------------------------------------------------------
+   Reveal on scroll, stagger, count-up
+---------------------------------------------------------------- */
+['.proj-grid','.stats','.visit-grid','.cert-row','.about-copy'].forEach(function(sel){
+  var p=$(sel); if(!p) return;
+  $$(':scope > .reveal',p).forEach(function(el,i){ el.style.setProperty('--i',i%4); });
+});
+var revealEls=$$('.reveal');
+function shown(el){ el.classList.add('in-view'); setTimeout(function(){ el.classList.add('rv-done'); },1100); }
+if('IntersectionObserver' in window && !reduce){
+  var rio=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ shown(en.target); rio.unobserve(en.target); } });
+  },{threshold:0.1,rootMargin:'0px 0px -6% 0px'});
+  revealEls.forEach(function(el){ rio.observe(el); });
+} else { revealEls.forEach(function(el){ el.classList.add('in-view','rv-done'); }); }
+
+function countUp(el){
+  var target=parseFloat(el.getAttribute('data-target')), dec=parseInt(el.getAttribute('data-decimals')||'0',10), dur=1400, t0=null;
+  function step(ts){
+    if(!t0) t0=ts;
+    var p=Math.min((ts-t0)/dur,1), e=1-Math.pow(1-p,3);
+    el.textContent=(target*e).toFixed(dec);
+    if(p<1) requestAnimationFrame(step); else el.textContent=target.toFixed(dec);
+  }
+  el.textContent=(0).toFixed(dec); requestAnimationFrame(step);
+}
+var counts=$$('.count');
+if('IntersectionObserver' in window && !reduce){
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ countUp(en.target); cio.unobserve(en.target); } });
+  },{threshold:0.6});
+  counts.forEach(function(c){ cio.observe(c); });
+}
+
+/* ---------------------------------------------------------------
+   Hero: living dot field, crosshair, HUD, parallax chart
+---------------------------------------------------------------- */
+(function heroField(){
+  var hero=$('#hero'), cv=$('#heroCanvas'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d'), cross=$('#crosshair'), hud=$('#hudXY'), wrap=$('#chartWrap');
+  var w=0,h=0,dpr=1,gap=36,cols=0,rows=0;
+  var mx=-9999,my=-9999,tx=-9999,ty=-9999,inside=false,visible=true,raf=0,intensity=0;
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    var r=hero.getBoundingClientRect(); w=r.width; h=r.height;
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    gap=w<600?30:36; cols=Math.ceil(w/gap)+1; rows=Math.ceil(h/gap)+1;
+    if(reduce) draw(0);
+  }
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    var R=w<600?130:190, R2=R*R, i, j;
+    for(i=0;i<cols;i++){
+      for(j=0;j<rows;j++){
+        var x=i*gap, y=j*gap, dx=x-mx, dy=y-my, d2=dx*dx+dy*dy, f=0;
+        if(d2<R2){ f=1-Math.sqrt(d2)/R; f=f*f*(3-2*f); f*=intensity; }
+        var wave=reduce?0:(Math.sin(t/1500+i*.33+j*.27)*.5+.5)*.13;
+        var a=.07+wave+f*.8, rad=.9+f*1.9, px=x, py=y;
+        if(f>0.001){ var d=Math.sqrt(d2)||1; px+=dx/d*f*13; py+=dy/d*f*13; }
+        ctx.fillStyle='rgba(216,188,126,'+a.toFixed(3)+')';
+        if(f>0.02){ ctx.beginPath(); ctx.arc(px,py,rad,0,6.2832); ctx.fill(); }
+        else ctx.fillRect(px-.7,py-.7,1.4,1.4);
+      }
+    }
+  }
+  function loop(t){
+    raf=0;
+    if(!visible||document.hidden) return;
+    if(!inside){
+      tx=w*(.5+.34*Math.sin(t/3100)); ty=h*(.5+.3*Math.sin(t/2300+1));
+    }
+    mx+=(tx-mx)*.12; my+=(ty-my)*.12;
+    var target=inside?1:.55; intensity+=(target-intensity)*.06;
+    draw(t);
+    raf=requestAnimationFrame(loop);
+  }
+  function start(){ if(!raf && !reduce) raf=requestAnimationFrame(loop); }
+  size(); window.addEventListener('resize',size);
+  if(reduce) return;
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    tx=x; ty=y; inside=true;
+    if(fine){
+      cross.style.setProperty('--cx',x+'px'); cross.style.setProperty('--cy',y+'px'); cross.classList.add('on');
+      hud.textContent='X '+String(Math.round(x)).padStart(4,'0')+' \u00b7 Y '+String(Math.round(y)).padStart(4,'0');
+    }
+    if(fine && wrap){
+      var nx=x/r.width-.5, ny=y/r.height-.5;
+      wrap.style.transform='perspective(900px) rotateY('+(nx*9).toFixed(2)+'deg) rotateX('+(-ny*7).toFixed(2)+'deg)';
+    }
+  });
+  hero.addEventListener('pointerleave',function(){
+    inside=false; cross.classList.remove('on'); if(wrap) wrap.style.transform='';
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible) start(); }).observe(hero);
+  }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) start(); });
+  start();
+})();
+
+/* Rotating roles (typed) and "now building" line */
+(function roles(){
+  var el=$('#rolesWord'); if(!el||reduce) return;
+  var words=['an engineer','a builder','an aspiring entrepreneur','a volunteer','a tinkerer'], wi=0, ci=words[0].length, del=true;
+  function step(){
+    var word=words[wi];
+    if(del){
+      ci--; el.textContent=word.slice(0,ci);
+      if(ci<=0){ del=false; wi=(wi+1)%words.length; setTimeout(step,260); return; }
+      setTimeout(step,32);
+    } else {
+      ci++; el.textContent=words[wi].slice(0,ci);
+      if(ci>=words[wi].length){ del=true; setTimeout(step,2100); return; }
+      setTimeout(step,70);
+    }
+  }
+  setTimeout(step,3200);
+})();
+(function nowLine(){
+  var el=$('#nowItem'); if(!el||reduce) return;
+  var items=['Li-ion battery digital twin','Elder Companion, an EPICS in IEEE project','An electric go-kart with four wheel motors','Nila, a voice assistant that runs locally'], i=0;
+  setInterval(function(){
+    if(document.hidden) return;
+    el.classList.add('out');
+    setTimeout(function(){ i=(i+1)%items.length; el.textContent=items[i]; el.classList.remove('out'); },420);
+  },3800);
+})();
+
+/* ---------------------------------------------------------------
+   Hero chart: interactive milestones
+---------------------------------------------------------------- */
+(function chart(){
+  var wrap=$('#chartWrap'), svg=$('#heroChart'), tip=$('#chartTip'), hint=$('#chartHint'); if(!wrap||!svg) return;
+  var WP=[
+    {k:'2025',t:'Started at CIT',p:'Began Mechanical Engineering at Chennai Institute of Technology.',x:40,y:320,href:'#journey',l:'See the journey'},
+    {k:'Hands-on',t:'Learning by building',p:'ESP32 sensing, PID control, radar and CAD, picked up one project at a time.',x:82,y:309,href:'#work',l:'See the work'},
+    {k:'Grant',t:'INNOVEST 3.0',p:'NephroSense made the Top 10 and won a grant to take it forward.',x:122,y:291,href:'#recognition',l:'See the recognition'},
+    {k:'Abroad',t:'17 days in Japan',p:'Universities, the STATION Ai incubator, and industry across Japan.',x:150,y:268,href:'#exposure',l:'See the exposure'},
+    {k:'Now',t:'Second year, building',p:'Active now: a battery digital twin, Elder Companion, an electric go-kart, and a voice assistant that runs locally.',x:175,y:240,href:'#work',l:'See what is active'},
+    {k:'Ahead',t:'Where this is heading',p:'Formula 1 and defence engineering, alongside ventures of my own.',x:330,y:80,href:'#contact',l:"Let's talk"}
+  ];
+  var hits=$$('.wp-hit',svg), cur=-1, hideT=0, shownAt=0;
+  function show(i){
+    clearTimeout(hideT);
+    var d=WP[i]; cur=i; shownAt=Date.now();
+    tip.innerHTML='<div class="tk"></div><h5></h5><p></p><a></a>';
+    tip.children[0].textContent=d.k.toUpperCase(); tip.children[1].textContent=d.t; tip.children[2].textContent=d.p;
+    var a=tip.children[3]; a.href=d.href; a.textContent=d.l+' \u2192';
+    tip.hidden=false;
+    var sr=svg.getBoundingClientRect(), wr=wrap.getBoundingClientRect(), sc=sr.width/400;
+    var tw=tip.offsetWidth, th=tip.offsetHeight;
+    var left=(sr.left-wr.left)+d.x*sc, top=(sr.top-wr.top)+d.y*sc;
+    left=clamp(left,tw/2,wr.width-tw/2);
+    tip.style.left=left+'px'; tip.style.top=top+'px';
+    var above=top-th-14>-70;
+    tip.style.transform=above?'translate(-50%,-100%) translateY(-14px)':'translate(-50%,0) translateY(14px)';
+    hits.forEach(function(h,n){ h.classList.toggle('on',n===i); });
+    wrap.classList.toggle('goal-on',i===5);
+    if(hint) hint.classList.add('gone');
+  }
+  function hide(){ tip.hidden=true; cur=-1; hits.forEach(function(h){h.classList.remove('on');}); wrap.classList.remove('goal-on'); }
+  hits.forEach(function(g){
+    var i=parseInt(g.getAttribute('data-wp'),10);
+    g.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') show(i); });
+    g.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'){ hideT=setTimeout(hide,380); } });
+    g.addEventListener('click',function(e){ e.stopPropagation(); if(cur===i && e.pointerType!=='mouse' && Date.now()-shownAt>450) hide(); else if(cur!==i) show(i); });
+    g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(i); } });
+    g.addEventListener('focus',function(){ show(i); });
+  });
+  tip.addEventListener('pointerenter',function(){ clearTimeout(hideT); });
+  tip.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') hideT=setTimeout(hide,380); });
+  document.addEventListener('click',function(e){ if(!tip.hidden && !tip.contains(e.target)) hide(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !tip.hidden && !Modal.cur) hide(); });
+  window.addEventListener('resize',hide);
+})();
+
+/* ---------------------------------------------------------------
+   Marquee: clone for a seamless loop
+---------------------------------------------------------------- */
+(function marquee(){
+  var track=$('#marqueeTrack'); if(!track) return;
+  var l=$('.marquee-list',track); if(!l) return;
+  var c=l.cloneNode(true); c.setAttribute('aria-hidden','true'); track.appendChild(c);
+})();
+
+/* ---------------------------------------------------------------
+   Tilt cards + magnetic buttons + custom cursor
+---------------------------------------------------------------- */
+if(fine && !reduce){
+  $$('[data-tilt]').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--mx',(px*100)+'%'); el.style.setProperty('--my',(py*100)+'%');
+      if(el.classList.contains('reveal') && !el.classList.contains('rv-done')) return;
+      var big=r.width>520?2.2:4.5;
+      el.style.transform='perspective(900px) rotateX('+(-(py-.5)*big).toFixed(2)+'deg) rotateY('+((px-.5)*big).toFixed(2)+'deg)';
+    });
+    el.addEventListener('pointerleave',function(){ el.style.transform=''; });
+  });
+  $$('.magnetic').forEach(function(b){
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+      b.style.transform='translate('+clamp(dx*.22,-9,9)+'px,'+clamp(dy*.32,-7,7)+'px)';
+    });
+    b.addEventListener('pointerleave',function(){ b.style.transform=''; });
+  });
+  var cur=$('.cursor'), cx=-100, cy=-100, ctx2=-100, cty=-100, craf=0;
+  document.documentElement.classList.add('has-cursor');
+  window.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse') return;
+    ctx2=e.clientX; cty=e.clientY;
+    var hot=e.target.closest && e.target.closest('a,button,[role="tab"],.proj,.plate-btn,.visit-img,.plaque-photo,input');
+    cur.classList.toggle('hot',!!hot);
+    if(!craf) craf=requestAnimationFrame(cloop);
+  });
+  function cloop(){
+    cx+=(ctx2-cx)*.2; cy+=(cty-cy)*.2;
+    cur.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';
+    if(Math.abs(ctx2-cx)>.3||Math.abs(cty-cy)>.3) craf=requestAnimationFrame(cloop); else craf=0;
+  }
+  window.addEventListener('pointerdown',function(){ cur.classList.add('down'); });
+  window.addEventListener('pointerup',function(){ cur.classList.remove('down'); });
+  document.addEventListener('pointerleave',function(){ cur.style.opacity=0; });
+  document.addEventListener('pointerenter',function(){ cur.style.opacity=''; });
+}
+
+/* ---------------------------------------------------------------
+   Projects: filters + detail drawer
+---------------------------------------------------------------- */
+var cards=$$('.proj'), drawer=$('#drawer'), overlay=$('#overlay'), drBody=$('#drBody'), curCard=null;
+(function filters(){
+  var chips=$$('.fchip'), count=$('#fcount'), empty=$('#projEmpty');
+  function apply(f){
+    var n=0;
+    cards.forEach(function(c){
+      var ok=f==='all'||c.getAttribute('data-cat').split(' ').indexOf(f)>-1;
+      if(ok){
+        n++;
+        if(c.hidden){ c.hidden=false; c.classList.add('f-out'); requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.remove('f-out');});}); }
+        else c.classList.remove('f-out');
+        c._h&&clearTimeout(c._h);
+      } else if(!c.hidden){
+        c.classList.add('f-out');
+        c._h=setTimeout(function(){ if(c.classList.contains('f-out')) c.hidden=true; },reduce?0:300);
+      }
+    });
+    count.textContent='Showing '+n+' of '+cards.length;
+    empty.hidden=n>0;
+  }
+  chips.forEach(function(ch){ ch.addEventListener('click',function(){
+    chips.forEach(function(o){ o.setAttribute('aria-pressed',o===ch?'true':'false'); });
+    apply(ch.getAttribute('data-filter'));
+  });});
+})();
+function fillDrawer(card){
+  curCard=card;
+  $('#drId').textContent=card.getAttribute('data-num');
+  var tag=$('.ptag',card), dt=$('#drTag'); dt.innerHTML=''; if(tag) dt.appendChild(tag.cloneNode(true));
+  $('#drTitle').textContent=$('.proj-open',card).textContent;
+  drBody.innerHTML=''; drBody.appendChild($('.pdetail',card).content.cloneNode(true));
+  drawer.scrollTop=0;
+}
+function visibleCards(){ return cards.filter(function(c){ return !c.hidden && !c.classList.contains('f-out'); }); }
+function openProject(card){
+  fillDrawer(card);
+  if(!Modal.cur || Modal.cur.el!==drawer) Modal.open(drawer,{overlay:overlay,focus:$('#drClose'),delay:420});
+}
+function step(dir){
+  var v=visibleCards(), i=v.indexOf(curCard); if(!v.length) return;
+  fillDrawer(v[(i+dir+v.length)%v.length]);
+}
+cards.forEach(function(c){ $('.proj-open',c).addEventListener('click',function(){ openProject(c); }); });
+$('#drClose').addEventListener('click',function(){ Modal.close(); });
+overlay.addEventListener('click',function(){ Modal.close(); });
+$('#drPrev').addEventListener('click',function(){ step(-1); });
+$('#drNext').addEventListener('click',function(){ step(1); });
+
+/* ---------------------------------------------------------------
+   Japan tabs
+---------------------------------------------------------------- */
+(function japan(){
+  var tabs=$$('.jtabs [role="tab"]'), panels=$$('.jpanels [role="tabpanel"]'), img=$('#japanImg');
+  var photos={
+    'jt-uni':['images/gallery-hiroshima.jpg','Group photo of the CIT delegation outside Hiroshima University during the Japan Global Exposure Program',820,461],
+    'jt-start':['images/gallery-stationai.jpg','Group photo at STATION Ai, a startup incubation center in Japan',820,615],
+    'jt-stage':['images/gallery-presenting.jpg','Me presenting Chennai Institute of Technology to an audience in Japan',820,461],
+    'jt-cult':['images/gallery-bento.jpg','Me sharing a meal with Japanese students during a cultural exchange',820,615]
+  };
+  function select(t){
+    tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1; });
+    panels.forEach(function(p){ p.hidden=p.id!==t.getAttribute('aria-controls'); });
+    var ph=photos[t.id];
+    img.classList.add('swap');
+    setTimeout(function(){ img.src=ph[0]; img.alt=ph[1]; img.width=ph[2]; img.height=ph[3]; img.classList.remove('swap'); },reduce?0:220);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ select(t); });
+    t.addEventListener('keydown',function(e){
+      var n=-1;
+      if(e.key==='ArrowRight') n=(i+1)%tabs.length; else if(e.key==='ArrowLeft') n=(i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') n=0; else if(e.key==='End') n=tabs.length-1;
+      if(n>-1){ e.preventDefault(); tabs[n].focus(); select(tabs[n]); }
+    });
+  });
+  $('#japanEnlarge').addEventListener('click',function(){ openLightboxBySrc(img.getAttribute('src')); });
+})();
+
+/* ---------------------------------------------------------------
+   Gallery rail + lightbox
+---------------------------------------------------------------- */
+var rail=$('#rail');
+(function railInit(){
+  if(!rail) return;
+  var prev=$('#railPrev'), next=$('#railNext'), fill=$('#railFill');
+  function upd(){
+    var sw=rail.scrollWidth, cw=rail.clientWidth, sl=rail.scrollLeft;
+    fill.style.width=(cw/sw*100)+'%'; fill.style.left=(sl/sw*100)+'%';
+    prev.disabled=sl<4; next.disabled=sl>sw-cw-4;
+  }
+  rail.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd);
+  window.addEventListener('load',upd); upd();
+  prev.addEventListener('click',function(){ rail.scrollBy({left:-rail.clientWidth*.7,behavior:reduce?'auto':'smooth'}); });
+  next.addEventListener('click',function(){ rail.scrollBy({left:rail.clientWidth*.7,behavior:reduce?'auto':'smooth'}); });
+  var down=false,sx=0,sl0=0,moved=false;
+  rail.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0) return;
+    down=true; moved=false; sx=e.clientX; sl0=rail.scrollLeft;
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down) return;
+    var dx=e.clientX-sx;
+    if(Math.abs(dx)>5){ moved=true; rail.classList.add('drag'); }
+    if(moved) rail.scrollLeft=sl0-dx;
+  });
+  window.addEventListener('pointerup',function(){ if(!down) return; down=false; rail.classList.remove('drag'); });
+  rail.addEventListener('click',function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+})();
+
+var lb=$('#lightbox'), lbImg=$('img',lb), lbCap=$('figcaption',lb), lbCount=$('.lb-count',lb), lbIdx=0;
+var lbItems=$$('.plate-btn').map(function(b){
+  var im=$('img',b), fc=b.parentNode.querySelector('figcaption');
+  return {src:im.getAttribute('src'),alt:im.alt,cap:$('h4',fc).textContent+', '+$('span',fc).textContent};
+});
+function showLb(i){
+  lbIdx=(i+lbItems.length)%lbItems.length;
+  var it=lbItems[lbIdx];
+  lbImg.src=it.src; lbImg.alt=it.alt; lbCap.textContent=it.cap; lbCount.textContent=(lbIdx+1)+' / '+lbItems.length;
+  var n=new Image(); n.src=lbItems[(lbIdx+1)%lbItems.length].src;
+}
+function openLightbox(i){ showLb(i); if(!Modal.cur||Modal.cur.el!==lb) Modal.open(lb,{focus:$('.lb-close',lb)}); }
+function openLightboxBySrc(src){
+  var i=lbItems.findIndex(function(x){ return x.src===src; });
+  openLightbox(i<0?0:i);
+}
+$$('.plate-btn').forEach(function(b){ b.addEventListener('click',function(){ openLightbox(parseInt(b.getAttribute('data-lb'),10)); }); });
+$$('[data-open-src]').forEach(function(b){ b.addEventListener('click',function(){ openLightboxBySrc(b.getAttribute('data-open-src')); }); });
+$('.lb-close',lb).addEventListener('click',function(){ Modal.close(); });
+$('.lb-prev',lb).addEventListener('click',function(){ showLb(lbIdx-1); });
+$('.lb-next',lb).addEventListener('click',function(){ showLb(lbIdx+1); });
+lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('lb-fig')) Modal.close(); });
+document.addEventListener('keydown',function(e){
+  if(!Modal.cur||Modal.cur.el!==lb) return;
+  if(e.key==='ArrowLeft') showLb(lbIdx-1); else if(e.key==='ArrowRight') showLb(lbIdx+1);
+});
+(function swipe(){
+  var sx=null;
+  lbImg.addEventListener('pointerdown',function(e){ sx=e.clientX; });
+  lbImg.addEventListener('pointerup',function(e){
+    if(sx===null) return; var dx=e.clientX-sx; sx=null;
+    if(Math.abs(dx)>50) showLb(lbIdx+(dx<0?1:-1));
+  });
+})();
+
+/* ---------------------------------------------------------------
+   Contact: copy email
+---------------------------------------------------------------- */
+$('#copyEmail').addEventListener('click',function(){ copyEmail(); });
+function copyEmail(){
+  var addr='sharwinmohana@gmail.com';
+  function ok(){ toast('Email copied'); }
+  function fail(){ toast('Copy did not work. The address is on the page.'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr).then(ok,function(){ legacy(); }); }
+  else legacy();
+  function legacy(){
+    try{
+      var t=document.createElement('textarea'); t.value=addr; t.setAttribute('readonly',''); t.style.cssText='position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(t); t.select(); var r=document.execCommand('copy'); document.body.removeChild(t);
+      r?ok():fail();
+    }catch(e){ fail(); }
+  }
+}
+
+/* ---------------------------------------------------------------
+   Command palette
+---------------------------------------------------------------- */
+(function palette(){
+  var pal=$('#palette'), input=$('#palInput'), list=$('#palList'), empty=$('#palEmpty');
+  var items=[];
+  function go(id){ return function(){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:reduce?'auto':'smooth'}); }; }
+  [['About','about','who i am'],['Selected work','work','projects'],['Journey','journey','education timeline school'],['Global exposure','exposure','japan visits field'],['Gallery','gallery','photos pictures'],['Recognition','recognition','awards grant innovest'],['Contact','contact','email reach hire']].forEach(function(s){
+    items.push({label:s[0],grp:'Go to',kw:s[2],run:go(s[1])});
+  });
+  cards.forEach(function(c){
+    items.push({label:$('.proj-open',c).textContent,grp:'Project '+c.getAttribute('data-num'),kw:c.getAttribute('data-cat'),run:function(){ openProject(c); }});
+  });
+  items.push({label:'Copy my email',grp:'Action',kw:'mail contact',run:copyEmail});
+  items.push({label:'Open my LinkedIn',grp:'Action',kw:'linkedin profile',run:function(){ window.open('https://www.linkedin.com/in/sharwin-r/','_blank','noopener'); }});
+  items.push({label:'Open the photo viewer',grp:'Action',kw:'gallery photos lightbox',run:function(){ openLightbox(0); }});
+  items.push({label:'Back to top',grp:'Action',kw:'top start',run:toTop});
+  var shown=[], sel=0;
+  function render(q){
+    q=(q||'').trim().toLowerCase();
+    shown=items.filter(function(it){ return !q||(it.label+' '+it.grp+' '+it.kw).toLowerCase().indexOf(q)>-1; });
+    sel=0; list.innerHTML='';
+    shown.forEach(function(it,i){
+      var li=document.createElement('li'); li.id='pal-'+i; li.setAttribute('role','option'); li.setAttribute('aria-selected',i===0?'true':'false');
+      var a=document.createElement('span'); a.textContent=it.label; var g=document.createElement('span'); g.className='grp'; g.textContent=it.grp;
+      li.appendChild(a); li.appendChild(g);
+      li.addEventListener('click',function(){ choose(i); });
+      li.addEventListener('pointermove',function(){ if(sel!==i) mark(i); });
+      list.appendChild(li);
+    });
+    empty.hidden=shown.length>0;
+    input.setAttribute('aria-activedescendant',shown.length?'pal-0':'');
+  }
+  function mark(i){
+    sel=i; $$('li',list).forEach(function(li,n){ li.setAttribute('aria-selected',n===i?'true':'false'); });
+    input.setAttribute('aria-activedescendant','pal-'+i);
+    var li=$('#pal-'+i); if(li) li.scrollIntoView({block:'nearest'});
+  }
+  function choose(i){
+    var it=shown[i]; if(!it) return;
+    Modal.close(true);
+    setTimeout(it.run,30);
+  }
+  function openPal(){ input.value=''; render(''); Modal.open(pal,{focus:input}); }
+  input.addEventListener('input',function(){ render(input.value); });
+  input.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){ e.preventDefault(); if(shown.length) mark((sel+1)%shown.length); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); if(shown.length) mark((sel-1+shown.length)%shown.length); }
+    else if(e.key==='Enter'){ e.preventDefault(); choose(sel); }
+  });
+  pal.addEventListener('click',function(e){ if(e.target===pal) Modal.close(); });
+  $('#openPalette').addEventListener('click',openPal);
+  document.addEventListener('keydown',function(e){
+    var typing=/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');
+    if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); if(Modal.cur&&Modal.cur.el===pal) Modal.close(); else openPal(); }
+    else if(e.key==='/'&&!typing&&!Modal.cur){ e.preventDefault(); openPal(); }
+  });
+  var isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||'');
+  var kb=$('.palette-btn kbd'); if(kb && isMac) kb.textContent='\u2318 K';
+})();
+
+try{ console.log('%cSharwin R%c  precision, vision, motion. Press Ctrl/Cmd + K to jump around.','font:600 16px Georgia;color:#D8BC7E','font:12px monospace;color:#8A93A6'); }catch(e){}
+})();
+
+</script>
+</body>
+</html>
